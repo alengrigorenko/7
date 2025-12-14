@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: CustomTextedit()));
+}
+
+class CustomTextedit extends StatefulWidget {
+  const CustomTextedit({super.key});
+
+  @override
+  State<CustomTextedit> createState() => _CustomTexteditState();
+}
+
+class _CustomTexteditState extends State<CustomTextedit> {
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _buildTextField("Имя", (val) => val == null || val.isEmpty ? "Поле пустое" : null),
+            _buildTextField("Фамилия", (val) => val == null || val.length < 6 ? "Минимум 6 символов" : null),
+            _buildTextField("Email", (val) => val == null || !val.contains("@") ? "Некорректный email" : null),
+            ElevatedButton(
+              onPressed: () => _formKey.currentState!.validate(),
+              child: const Text("Отправить"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextField(String hint, String? Function(String?) validator) {
+    return TextFormField(
+      decoration: InputDecoration(
+        hintText: hint,
+        border: const OutlineInputBorder(),
+      ),
+      validator: validator,
+    );
+  }
+}
